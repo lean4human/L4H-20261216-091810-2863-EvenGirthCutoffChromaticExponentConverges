@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "无圈图的扩展围长是顶元，在每个有限上限下都合格。简单图的圈长从 3 开始。",
+      "clause": "maximum-chromatic-number-with-girth-cutoff",
+      "conclusion": "候选集记录这些图实际达到的自然数色数。该集合有最大元，故 sSup 等于第 29 页定义的最大色数。",
+      "definitions": "任意 n 顶点的有限简单图均可把顶点重新标为 Fin n。重新编号保持色数和圈长。",
+      "dependencies": "Mathlib 提供图、扩展围长、色数和自然数上确界。固定版 Formal Conjectures 第 53–58 行的 h 采用同一集合。",
+      "hypotheses": "严格比较 (m : ℕ∞) < G.egirth 恰好排除所有长度不超过 m 的圈，包含恰好长 m 的圈。",
+      "nonvacuity": "Fin n 上的无边图提供合格见证。给各顶点不同颜色，为所有候选色数给出共同上界 n。",
+      "quantifiers": "对每一对固定的 m、n，在全部恰有 n 个顶点且满足禁圈条件的有限简单图中取色数极值。",
+      "scope_and_credit": "极值来自埃尔德什印刷第 29 页的 g^(m)(n)，冻结稿沿用 Formal Conjectures 的 h 记号。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "ℓ=1 时禁圈条件为空，完全图 K_n 合格，且其色数是 n。每个 n≥2 的比值为 1，取右端点。",
+      "clause": "positive-integer-index-and-even-cycle-length",
+      "conclusion": "收敛断言覆盖每个正偶数上限。式（14）下方作者提到的 ℓ=2 是其中的 m=4 情形。",
+      "definitions": "自然数乘法 2 * ℓ 给出禁圈的含端点上限。每个正偶数 m 唯一地写成 2ℓ 且 ℓ≥1。",
+      "dependencies": "Mathlib 的最短圈长度界支持这个边界。固定版 Formal Conjectures 的 h_of_le_two 给出同形定义的对应等式。",
+      "hypotheses": "正性前提排除 ℓ=0，使最小上限为 2，也保证指数区间两个实数分母严格为正。",
+      "nonvacuity": "ℓ=1 和 ℓ=2 都满足前提。对更大的 ℓ，无边图仍为每个顶点数提供合格图。",
+      "quantifiers": "全称量化自然数 ℓ，并用 1 ≤ ℓ 将范围固定为正整数。指数见证在选定 ℓ 之后选取。",
+      "scope_and_credit": "正偶数上限来自埃尔德什式（14）的 2ℓ。Bloom 的一般上限提问在管理引文中用作背景。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean 对 log 和除法有总定义。自然数滤子的任意尾部可从 n≥2 开始，n=0、1 不影响这个极限。",
+      "clause": "existence-of-the-real-logarithmic-limit",
+      "conclusion": "Tendsto 给出实数极限。取对数商减 c 为 o(1) 即得原式，反过来除以 log n 即得极限断言。",
+      "definitions": "先将色数与顶点数转成实数，再取自然对数。𝓝 c 是实数 c 的邻域滤子，表达通常的序列收敛。",
+      "dependencies": "Mathlib 的 Real.log、atTop、Tendsto 与实数拓扑给出序列极限语义。此次静态核对这些表达式与原式的对应。",
+      "hypotheses": "对于 n≥2，log n>0，且最大色数至少为 1，故尾部对数商按实数通常定义解释。",
+      "nonvacuity": "自然数序列有无穷多项。每一项的图极值都有见证，且 ℓ=1 时尾部比值恒为 1。",
+      "quantifiers": "固定 ℓ 后存在单个实数 c。Tendsto 沿 n 的 atTop 滤子成立，因此 c 对同一 ℓ 的所有足够大的 n 通用。",
+      "scope_and_credit": "埃尔德什在式（14）中写出存在性猜测，并说对 c 的值没有好的猜测。确定具体指数是 Bloom 第二问还要求完成的工作。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "ℓ=1 时区间为 [1/2,1]，极限等于 1。冻结目标和印刷原式都允许取到该端点。",
+      "clause": "inclusive-lower-and-upper-exponent-endpoints",
+      "conclusion": "c 属于闭区间 [1/(ℓ+1),1/ℓ]。固定版 Formal Conjectures 的偶数声明给出下极限的下界和上极限的上界。",
+      "definitions": "下端 1/((ℓ : ℝ)+1) 和上端 1/(ℓ : ℝ) 都是实数分数。Lean 的两个 ≤ 对应扫描图的两个 ≤。",
+      "dependencies": "固定版 Formal Conjectures 声明 h_even_conjecture 的幂次端点为 2/(m+2) 和 2/m。代入 m=2ℓ 后与原式端点相同。该源码还记录上界可由奇数上限 m−1 的已知上界得到，因为提高禁圈上限只会缩小候选图类。",
+      "hypotheses": "ℓ≥1 使分母均为正，并使下端小于上端。两条界与收敛条件在同一存在量词内合取。",
+      "nonvacuity": "区间对每个正 ℓ 非空。交替取两个不同端点的实数序列满足相应最终界，却无极限，说明两条界本身不足以推出收敛。",
+      "quantifiers": "对每个正整数 ℓ，两端的不等式约束同一个实数见证 c，Tendsto 的极限也取该 c。",
+      "scope_and_credit": "闭区间归属由 1969 年原式提出。1959 年的部分界及 Formal Conjectures 的较弱声明均用作背景引文。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d15c767ea47cddc5b6c0dc6423a95b283e71caadfa308c6756fd47265d82dc70",
+  "repository": "lean4human/L4H-20261216-091810-2863-EvenGirthCutoffChromaticExponentConverges",
+  "reviewer_operation": "site-review-1qVveJKDDRqQk_kpXSanC7vwQi1tA72hOqIM4ef2XN0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定 PDF 第 3、4 页分别为印刷第 29、30 页。第 29 页定义图的色数极值及含端点的禁圈范围。第 30 页扫描图显示式（14）的两个端点都有等号，并断言存在依赖 ℓ 的指数 c。冻结命题能直接证明或否证原式。其否定意味着某个正偶数上限的极限不存在或落在区间外。Bloom 第二问还要求给出具体指数。固定版 Formal Conjectures 9bc65daced6ad17f08f3fada894af359ce75c38b 对 m=2ℓ 只要求对每个正 ε 最终满足幂次界。这些界容许对数商在两端间振荡，收敛分列在 parts.ii。1959 年式（4）、（5）给的是短圈或独立集阈值的背景界。第 3 版管理详情保存的四条引文与原请求一致，含 original-conjecture 和 open-as-of，未登记完整解答角色。主站标签为 subject/graph-theory、collection/erdos-problems、source/research-paper 和 form/conjecture。冻结稿和 Lean 摘要与固定提交读回一致，双语题面与假设每语种 17 处公式均通过同版 KaTeX 0.19.1 渲染。",
+  "source_digest": "6ba8024bddf527e27f55eb050132423d5a7bcf7c1f373726517fad5c381c5ae1",
+  "target_id": "proposition"
+}
