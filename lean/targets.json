@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-091810-2863-EvenGirthCutoffChromaticExponentConverges",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "2a2380f11b80c3627f94fef51cc3d915b38fdd5e102759b43afa12d4970835dc",
+      "source": {
+        "revision": "b45568847bdb761dd64d21e0742440584070d4a8",
+        "path": "README.md",
+        "sha256": "d6047210fddca9c5202979f8ab735c0dd74517b2b82e98e18a0d6c0382fb804c",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 30, equation (14), with the definition on printed p. 29. 印刷第 30 页式（14），定义见印刷第 29 页。",
+        "prior_credit": "Paul Erdős proposed the full even-cutoff conjecture in 1969. Erdős also established earlier bounds for short cycles and independent sets in 1959. Formal Conjectures supplied the Lean definition of the maximum chromatic number used here.\n保罗·埃尔德什于 1969 年提出偶数上限情形的完整猜想，并于 1959 年建立短圈与独立集的早期界。本站复用 Formal Conjectures 中最大色数的 Lean 定义。"
+      },
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $\\ell$, Erdős conjectured that there exists a real number $c=c(\\ell)$ such that, as $n\\to\\infty$,\n$$\\log h^{(2\\ell)}(n)=(c+o(1))\\log n,\\qquad \\frac{1}{\\ell+1}\\le c\\le\\frac{1}{\\ell}.$$\nEquivalently, the limit exists and lies in the closed interval shown below.\n$$\\lim_{n\\to\\infty}\\frac{\\log h^{(2\\ell)}(n)}{\\log n}=c,\\qquad c\\in\\left[\\frac{1}{\\ell+1},\\frac{1}{\\ell}\\right].$$\nProve or disprove this conjecture.",
+          "title": "Erdős’s conjecture on the maximum chromatic exponent for an even cycle-length cutoff",
+          "value": "A single proposition fixes both convergence of the normalized logarithm and the closed interval for its limit. It records the precise content of Erdős’s equation for an even cycle-length cutoff."
+        },
+        "zh": {
+          "statement": "埃尔德什猜想，对每个正整数 $\\ell$，存在实数 $c=c(\\ell)$，使得当 $n\\to\\infty$ 时，\n$$\\log h^{(2\\ell)}(n)=(c+o(1))\\log n,\\qquad \\frac{1}{\\ell+1}\\le c\\le\\frac{1}{\\ell}.$$\n等价地，下列极限存在且属于给定的闭区间。\n$$\\lim_{n\\to\\infty}\\frac{\\log h^{(2\\ell)}(n)}{\\log n}=c,\\qquad c\\in\\left[\\frac{1}{\\ell+1},\\frac{1}{\\ell}\\right].$$\n证明或否证这个猜想。",
+          "title": "埃尔德什的最大色数增长指数猜想（禁圈长度上限为偶数）",
+          "value": "在同一个命题中固定对数商的收敛性与极限所属的闭区间，完整保留埃尔德什对禁圈长度上限为偶数时的断言。"
+        }
+      }
+    }
+  }
 }
