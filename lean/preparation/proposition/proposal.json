@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $m$ and $n$, let $h^{(m)}(n)$ be the maximum of the chromatic number $\\chi(G)$ over all finite simple graphs $G$ with exactly $n$ vertices and with no cycle of any length $r$ satisfying $3\\le r\\le m$. In other words, require $\\operatorname{girth}(G)>m$, with infinite girth for acyclic graphs.",
+      "id": "maximum-chromatic-number-with-girth-cutoff",
+      "lean_fragment": "noncomputable def erdos626MaxChromatic (m n : ℕ) : ℕ :=\n  sSup {c : ℕ | ∃ G : SimpleGraph (Fin n), (m : ℕ∞) < G.egirth ∧ G.chromaticNumber = c}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $\\ell$, Erdős conjectured that there exists a real number $c=c(\\ell)$ such that, as $n\\to\\infty$,\n$$\\log h^{(2\\ell)}(n)=(c+o(1))\\log n,\\qquad \\frac{1}{\\ell+1}\\le c\\le\\frac{1}{\\ell}.$$",
+      "id": "positive-integer-index-and-even-cycle-length",
+      "lean_fragment": "∀ ℓ : ℕ, 1 ≤ ℓ →\n    ∃ c : ℝ,\n      1 / ((ℓ : ℝ) + 1) ≤ c ∧ c ≤ 1 / (ℓ : ℝ) ∧\n        Tendsto (fun n : ℕ ↦ Real.log (erdos626MaxChromatic (2 * ℓ) n : ℝ) / Real.log (n : ℝ))\n          atTop (𝓝 c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, the limit exists and lies in the closed interval shown below.\n$$\\lim_{n\\to\\infty}\\frac{\\log h^{(2\\ell)}(n)}{\\log n}=c,\\qquad c\\in\\left[\\frac{1}{\\ell+1},\\frac{1}{\\ell}\\right].$$",
+      "id": "existence-of-the-real-logarithmic-limit",
+      "lean_fragment": "∃ c : ℝ,\n      1 / ((ℓ : ℝ) + 1) ≤ c ∧ c ≤ 1 / (ℓ : ℝ) ∧\n        Tendsto (fun n : ℕ ↦ Real.log (erdos626MaxChromatic (2 * ℓ) n : ℝ) / Real.log (n : ℝ))\n          atTop (𝓝 c)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\frac{1}{\\ell+1}\\le c\\le\\frac{1}{\\ell}",
+      "id": "inclusive-lower-and-upper-exponent-endpoints",
+      "lean_fragment": "1 / ((ℓ : ℝ) + 1) ≤ c ∧ c ≤ 1 / (ℓ : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-26511840fd7b96f0d60aeb01dd38f683f6773b02",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes existence of the real exponent and both inclusive bounds as one proposition that can be proved or disproved. The exact value of the exponent remains a separate question.",
+      "credit": "Paul Erdős stated equation (14) in 1969 and defined the extremal function on the preceding page. His 1959 paper gives earlier partial bounds. The Formal Conjectures authors supplied the Lean definition of the extremal function.",
+      "motivation": "Forbidding cycles up to a fixed length limits how many colors a graph can require. Erdős conjectured that each positive even cutoff yields a single growth exponent for the largest chromatic number.",
+      "statement": "For each positive integer $\\ell$, Erdős conjectured that there exists a real number $c=c(\\ell)$ such that, as $n\\to\\infty$,\n$$\\log h^{(2\\ell)}(n)=(c+o(1))\\log n,\\qquad \\frac{1}{\\ell+1}\\le c\\le\\frac{1}{\\ell}.$$\nEquivalently, the limit exists and lies in the closed interval shown below.\n$$\\lim_{n\\to\\infty}\\frac{\\log h^{(2\\ell)}(n)}{\\log n}=c,\\qquad c\\in\\left[\\frac{1}{\\ell+1},\\frac{1}{\\ell}\\right].$$\nProve or disprove this conjecture.",
+      "title": "Erdős’s conjecture on the maximum chromatic exponent for an even cycle-length cutoff"
+    },
+    "zh": {
+      "contribution": "把式（14）的实数极限存在性和两条含等号的指数界合为一个可证或可否证的 Lean 命题。指数的具体取值仍可另行研究。",
+      "credit": "保罗·埃尔德什在 1969 年论文印刷第 30 页提出式（14），并在第 29 页定义极值函数。他的 1959 年论文给出较早的部分界。最大色数的 Lean 定义复用 Formal Conjectures 作者组的写法。",
+      "motivation": "禁止所有不超过给定长度的圈，会限制图所需的颜色数。埃尔德什猜想，对每个正偶数上限，最大色数的增长都有一个落在给定范围内的指数。",
+      "statement": "埃尔德什猜想，对每个正整数 $\\ell$，存在实数 $c=c(\\ell)$，使得当 $n\\to\\infty$ 时，\n$$\\log h^{(2\\ell)}(n)=(c+o(1))\\log n,\\qquad \\frac{1}{\\ell+1}\\le c\\le\\frac{1}{\\ell}.$$\n等价地，下列极限存在且属于给定的闭区间。\n$$\\lim_{n\\to\\infty}\\frac{\\log h^{(2\\ell)}(n)}{\\log n}=c,\\qquad c\\in\\left[\\frac{1}{\\ell+1},\\frac{1}{\\ell}\\right].$$\n证明或否证这个猜想。",
+      "title": "埃尔德什的最大色数增长指数猜想（禁圈长度上限为偶数）"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-091810-2863-EvenGirthCutoffChromaticExponentConverges",
+  "review_scope": {
+    "boundary_cases": "ℓ=1 对应最小上限 m=2。简单图没有短于 3 的圈，完全图达到色数 n，所以 n≥2 时对数商恒等于 1，取闭区间右端点。n=0、1 的总定义值只影响有限初项。",
+    "correspondence": {
+      "conclusion": "存在实数 c，使对数商沿自然数序列收敛于 c，且 c 同时满足原式的两个非严格不等式。",
+      "correspondence": "对 n≥2，log n 严格为正。将式（14）除以 log n 得到极限断言。反向取误差为对数商减 c，误差趋于零后乘回 log n，即恢复原式。对数采用同一底数时，对数商不依赖底数。",
+      "definitions": "印刷第 29 页的 g^(m)(n) 在恰有 n 个顶点且没有长度 3 到 m 的圈的图中取最大色数。冻结稿改用 h^(m)(n)。Lean 在 SimpleGraph (Fin n) 上对满足严格围长条件的色数取 sSup。",
+      "hypotheses": "每个正整数 ℓ 固定后再取 n 趋于无穷。禁圈长度上限为 2ℓ，包含长度正好等于上限的圈。Lean 用 1 ≤ ℓ 和 m < G.egirth 保留这些边界。",
+      "reviewer": "site-review-1qVveJKDDRqQk_kpXSanC7vwQi1tA72hOqIM4ef2XN0",
+      "scope": "本题固定 1969 年偶数情形的书面猜测。Bloom 第 626 题第二问还要求确定指数的具体值，并允许一般上限 m。固定版 Formal Conjectures 对偶数情形的最终上下界仅约束上下极限，收敛问题分列在 parts.ii。",
+      "source_statement": "固定 PDF 印刷第 30 页式（14）断言 log g^(2ℓ)(n) = (c + o(1)) log n 以及 1/(ℓ+1) ≤ c ≤ 1/ℓ。紧接的一句说作者连 ℓ=2 都未能证明，并且对 c 的取值没有好的猜测。"
+    },
+    "dependencies": "冻结目标只导入 Mathlib。固定版 Formal Conjectures 提供同形定义 h 以及上限不超过 2 的边界参照。1959 年的阈值界用作历史背景。",
+    "domains": "ℓ、m 和 n 是自然数，ℓ 由前提限制为正。图有恰好 n 个顶点。色数先取自然数，随后转成实数取对数。c 与两条分数界均在实数中解释。",
+    "nonvacuity": "无边图在每个 n 上都满足围长条件。用每个顶点一种颜色可见色数至多 n，故自然数色数集合非空有界并有最大值。n≥1 时该最大值至少为 1。",
+    "preparer": "site-publication-26511840fd7b96f0d60aeb01dd38f683f6773b02",
+    "reviewer": "site-review-1qVveJKDDRqQk_kpXSanC7vwQi1tA72hOqIM4ef2XN0",
+    "source_sha256": "6ba8024bddf527e27f55eb050132423d5a7bcf7c1f373726517fad5c381c5ae1",
+    "target_digest": "2a2380f11b80c3627f94fef51cc3d915b38fdd5e102759b43afa12d4970835dc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed p. 30, equation (14), with the definition on printed p. 29. 印刷第 30 页式（14），定义见印刷第 29 页。",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős proposed the full even-cutoff conjecture in 1969. Erdős also established earlier bounds for short cycles and independent sets in 1959. Formal Conjectures supplied the Lean definition of the maximum chromatic number used here.\n保罗·埃尔德什于 1969 年提出偶数上限情形的完整猜想，并于 1959 年建立短圈与独立集的早期界。本站复用 Formal Conjectures 中最大色数的 Lean 定义。",
+    "revision": "26511840fd7b96f0d60aeb01dd38f683f6773b02",
+    "sha256": "6ba8024bddf527e27f55eb050132423d5a7bcf7c1f373726517fad5c381c5ae1"
+  },
+  "source_digest": "6ba8024bddf527e27f55eb050132423d5a7bcf7c1f373726517fad5c381c5ae1",
+  "sources": {
+    "README.md": {
+      "sha256": "6ba8024bddf527e27f55eb050132423d5a7bcf7c1f373726517fad5c381c5ae1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\nopen scoped Topology\n\n/-- The largest chromatic number on n vertices with girth greater than m.\nThis is Erdős's g^(m)(n), with the definition of h from Formal Conjectures. -/\nnoncomputable def erdos626MaxChromatic (m n : ℕ) : ℕ :=\n  sSup {c : ℕ | ∃ G : SimpleGraph (Fin n), (m : ℕ∞) < G.egirth ∧ G.chromaticNumber = c}\n\n/-- Erdős's conjecture in equation (14) for the even cutoff 2ℓ. -/\ndef wishpool_target_prop : Prop :=\n  ∀ ℓ : ℕ, 1 ≤ ℓ →\n    ∃ c : ℝ,\n      1 / ((ℓ : ℝ) + 1) ≤ c ∧ c ≤ 1 / (ℓ : ℝ) ∧\n        Tendsto (fun n : ℕ ↦ Real.log (erdos626MaxChromatic (2 * ℓ) n : ℝ) / Real.log (n : ℝ))\n          atTop (𝓝 c)\n",
+    "state": "preparing",
+    "target_digest": "2a2380f11b80c3627f94fef51cc3d915b38fdd5e102759b43afa12d4970835dc"
+  },
+  "target_id": "proposition"
+}
